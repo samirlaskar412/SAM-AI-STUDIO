@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAM AI STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:24px;text-align:center;background:#151d35}
+h1{color:#8b9cff;margin:5px}
+p{color:#c5cbe0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:#18233d;padding:20px;margin:14px 0;border-radius:15px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#6677ff;color:white;font-size:16px}
+input,textarea{width:100%;padding:13px;margin:10px 0;border-radius:8px;border:1px solid #526080;background:#101a30;color:white}
+footer{text-align:center;padding:25px;color:#9ba6c5}
+</style>
+</head>
+<body>
+<header>
+<h1>SAM AI STUDIO</h1>
+<p>Your All-in-One AI Platform</p>
+</header>
+<main>
+<div class="card">
+<h2>🤖 AI Assistant</h2>
+<textarea id="prompt" placeholder="তুমি কী করতে চাও লিখো..."></textarea>
+<button onclick="alert('AI সার্ভার সংযোগ করার পর এখানে উত্তর আসবে।')">Start AI</button>
+</div>
+<div class="card">
+<h2>🎬 AI Video Maker</h2>
+<p>ভিডিও তৈরির টুল</p>
+<button onclick="alert('ভিডিও তৈরির সুবিধা পরে যুক্ত হবে।')">Create Video</button>
+</div>
+<div class="card">
+<h2>🖼️ AI Image Maker</h2>
+<p>ছবি তৈরির টুল</p>
+<button onclick="alert('ছবি তৈরির সুবিধা পরে যুক্ত হবে।')">Create Image</button>
+</div>
+<div class="card">
+<h2>🔎 AI Search</h2>
+<input id="search" placeholder="কী খুঁজতে চাও?">
+<button onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('search').value),'_blank')">Search Internet</button>
+</div>
+<div class="card">
+<h2>📱 Social Media Studio</h2>
+<p>YouTube, Facebook ও Instagram-এর কনটেন্ট তৈরি করার সুবিধা এখানে যুক্ত হবে।</p>
+</div>
+</main>
+<footer>© 2026 SAM AI STUDIO</footer>
+</body>
+</html>
