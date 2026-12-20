@@ -7,48 +7,107 @@
 <title>SAM AI STUDIO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{padding:24px;text-align:center;background:#151d35}
-h1{color:#8b9cff;margin:5px}
-p{color:#c5cbe0}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:#18233d;padding:20px;margin:14px 0;border-radius:15px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#6677ff;color:white;font-size:16px}
-input,textarea{width:100%;padding:13px;margin:10px 0;border-radius:8px;border:1px solid #526080;background:#101a30;color:white}
-footer{text-align:center;padding:25px;color:#9ba6c5}
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:#151d35}
+h1{color:#8b9cff}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:#18233d;padding:18px;margin:15px 0;border-radius:15px}
+textarea,input{width:100%;padding:13px;margin:10px 0;background:#101a30;color:white;border:1px solid #526080;border-radius:8px}
+button{width:100%;padding:14px;margin-top:8px;background:#6677ff;color:white;border:0;border-radius:9px;font-size:16px}
+.result{white-space:pre-wrap;background:#101a30;padding:12px;border-radius:8px;margin-top:12px}
+small{color:#b8c2df}
 </style>
 </head>
 <body>
 <header>
-<h1>SAM AI STUDIO</h1>
-<p>Your All-in-One AI Platform</p>
+<h1>🚀 SAM AI STUDIO</h1>
+<p>তোমার All-in-One AI Studio</p>
 </header>
 <main>
+
 <div class="card">
 <h2>🤖 AI Assistant</h2>
-<textarea id="prompt" placeholder="তুমি কী করতে চাও লিখো..."></textarea>
-<button onclick="alert('AI সার্ভার সংযোগ করার পর এখানে উত্তর আসবে।')">Start AI</button>
+<textarea id="ask" placeholder="তুমি কী করতে চাও লিখো..."></textarea>
+<button onclick="answer()">Start Assistant</button>
+<div class="result" id="answer"></div>
 </div>
+
 <div class="card">
-<h2>🎬 AI Video Maker</h2>
-<p>ভিডিও তৈরির টুল</p>
-<button onclick="alert('ভিডিও তৈরির সুবিধা পরে যুক্ত হবে।')">Create Video</button>
+<h2>✍️ Script Writer</h2>
+<textarea id="topic" placeholder="ভিডিওর বিষয় লেখো"></textarea>
+<button onclick="script()">Create Script</button>
+<div class="result" id="scriptResult"></div>
 </div>
+
 <div class="card">
-<h2>🖼️ AI Image Maker</h2>
-<p>ছবি তৈরির টুল</p>
-<button onclick="alert('ছবি তৈরির সুবিধা পরে যুক্ত হবে।')">Create Image</button>
+<h2>📱 YouTube & Facebook Studio</h2>
+<input id="videoTitle" placeholder="ভিডিওর বিষয় লেখো">
+<button onclick="social()">Create Title & Hashtags</button>
+<div class="result" id="socialResult"></div>
 </div>
+
 <div class="card">
 <h2>🔎 AI Search</h2>
 <input id="search" placeholder="কী খুঁজতে চাও?">
-<button onclick="window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('search').value),'_blank')">Search Internet</button>
+<button onclick="searchWeb()">Search Google</button>
 </div>
+
 <div class="card">
-<h2>📱 Social Media Studio</h2>
-<p>YouTube, Facebook ও Instagram-এর কনটেন্ট তৈরি করার সুবিধা এখানে যুক্ত হবে।</p>
+<h2>🎬 AI Video Maker</h2>
+<p>ভিডিও তৈরির সুবিধা সংযোগ করার জন্য প্রস্তুত।</p>
+<button onclick="alert('ভিডিও তৈরির AI সার্ভার এখনো সংযুক্ত করা হয়নি।')">Create Video</button>
 </div>
+
+<div class="card">
+<h2>🖼️ AI Image Maker</h2>
+<p>ছবি তৈরির সুবিধা সংযোগ করার জন্য প্রস্তুত।</p>
+<button onclick="alert('ছবি তৈরির AI সার্ভার এখনো সংযুক্ত করা হয়নি।')">Create Image</button>
+</div>
+
+<div class="card">
+<h2>🎙️ AI Voice</h2>
+<textarea id="voiceText" placeholder="যে লেখা শুনতে চাও লিখো"></textarea>
+<button onclick="speak()">Play Voice</button>
+</div>
+
+<div class="card">
+<h2>📲 Social Media Studio</h2>
+<p>YouTube, Facebook ও Instagram-এর কনটেন্ট তৈরির ব্যবস্থা।</p>
+</div>
+
+<footer style="text-align:center;padding:20px;color:#9ba6c5">
+© 2026 SAM AI STUDIO
+</footer>
 </main>
-<footer>© 2026 SAM AI STUDIO</footer>
+
+<script>
+function answer(){
+let q=document.getElementById('ask').value;
+document.getElementById('answer').innerText=
+q ? 'তোমার নির্দেশ: '+q+'\nআসল AI উত্তর পেতে AI সার্ভার সংযোগ করতে হবে।' : 'আগে কিছু লিখো।';
+}
+function script(){
+let t=document.getElementById('topic').value;
+document.getElementById('scriptResult').innerText=
+t ? 'আজকের বিষয়: '+t+'\n\nএই বিষয় নিয়ে একটি আকর্ষণীয় ভিডিও তৈরি করুন। প্রথমে দর্শকদের আগ্রহ জাগান, তারপর মূল ঘটনা ও গুরুত্বপূর্ণ তথ্য সহজ ভাষায় তুলে ধরুন। শেষে দর্শকদের মতামত জানতে চান।\n\nনোট: এটি একটি নমুনা স্ক্রিপ্ট, AI-লিখিত পূর্ণ স্ক্রিপ্ট নয়।' : 'আগে বিষয় লেখো।';
+}
+function social(){
+let t=document.getElementById('videoTitle').value;
+document.getElementById('socialResult').innerText=
+t ? 'Title: '+t+'\n\nDescription: '+t+' সম্পর্কে বিস্তারিত জানতে ভিডিওটি শেষ পর্যন্ত দেখুন।\n\nHashtags: #'+t.replace(/\s+/g,'')+' #BanglaVideo #YouTube #Facebook' : 'আগে ভিডিওর বিষয় লেখো।';
+}
+function searchWeb(){
+let q=document.getElementById('search').value;
+if(q) window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+}
+function speak(){
+let t=document.getElementById('voiceText').value;
+if(t && 'speechSynthesis' in window){
+let u=new SpeechSynthesisUtterance(t);
+u.lang='bn-IN';
+speechSynthesis.speak(u);
+}else alert('লেখা দাও অথবা ব্রাউজারের Voice সুবিধা পরীক্ষা করো।');
+}
+</script>
 </body>
 </html>
