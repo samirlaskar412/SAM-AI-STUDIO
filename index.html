@@ -42,5 +42,24 @@ function speak(){let t=document.getElementById('voiceText').value.trim();if(!t)r
 function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
 function copyText(id){let t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করতে text select করুন'))}
 function copyVal(id){let t=document.getElementById(id).value;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করতে text select করুন'))}
+
+// Automatically save typed text and selections on this phone/browser.
+// This keeps drafts after refresh or accidentally closing the page.
+(function(){
+  const fields = Array.from(document.querySelectorAll('input, textarea, select'));
+  fields.forEach((el) => {
+    if (!el.id) return;
+    try {
+      const saved = localStorage.getItem('sam-ai-studio-' + el.id);
+      if (saved !== null) el.value = saved;
+    } catch(e) {}
+    const save = () => {
+      try { localStorage.setItem('sam-ai-studio-' + el.id, el.value); } catch(e) {}
+    };
+    el.addEventListener('input', save);
+    el.addEventListener('change', save);
+  });
+})();
+
 </script>
 </body></html>
