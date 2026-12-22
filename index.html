@@ -16,7 +16,7 @@
 <main class="wrap">
 <div class="notice">স্বাগতম! এখানে স্ক্রিপ্ট, টাইটেল, ক্যাপশন ও AI prompt তৈরি করতে পারবেন। উন্নত AI উত্তর, ছবি বা ভিডিও তৈরি করতে সংশ্লিষ্ট বাইরের সার্ভিস খুলবে—এই ওয়েবসাইটে এখনো আলাদা AI API সংযুক্ত নেই।</div>
 <section class="card" id="draftSave"><h2>💾 Save My Work</h2><p class="hint">তোমার লেখা, স্ক্রিপ্ট, ভিডিও আইডিয়া ও অন্যান্য ঘর একসঙ্গে এই ফোনের browser-এ সেভ হবে।</p><button onclick="saveAllDrafts()">সব লেখা Save করুন</button><button class="alt" onclick="restoreAllDrafts()">সেভ করা লেখা ফিরিয়ে আনুন</button><div class="output" id="saveStatus">লেখা টাইপ করলে স্বয়ংক্রিয়ভাবেও সেভ হবে।</div></section>
-<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">প্রশ্ন লিখে ChatGPT-তে পাঠান।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button onclick="askAI()">ChatGPT-তে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">কপি</button>
+<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">এখানেই SAM AI STUDIO-র AI Assistant-কে প্রশ্ন করুন।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button id="askBtn" onclick="askAI()">SAM AI-কে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">প্রশ্ন কপি</button><div class="output" id="assistantOut">আপনার AI উত্তর এখানে দেখা যাবে।</div><button class="alt" onclick="copyText('assistantOut')">উত্তর কপি</button>
 <div style="border-top:1px solid #334155;margin-top:16px;padding-top:14px">
 <h3 style="color:#a5b4fc;margin:0 0 8px">💾 আমার কোড ও লেখা সংরক্ষণ</h3>
 <p class="hint">এখানে নিজের লেখা কোড বা AI থেকে পাওয়া সম্পূর্ণ লেখা রাখুন। নাম দিয়ে Save করলে পরে আবার খুলতে পারবেন।</p>
@@ -109,7 +109,20 @@ function openWhatsAppChat(){const n=cleanPhoneNumber();if(n.length<8||n.length>1
 function openPhoneCall(){const n=document.getElementById('waNumber').value.trim().replace(/[^0-9+]/g,'');if(n.replace(/\D/g,'').length<8){alert('সঠিক ফোন নম্বর লিখুন।');return}window.location.href='tel:'+n}
 function shareSAMStudio(){const u='https://samirlaskar412.github.io/SAM-AI-STUDIO/';const msg='আমার SAM AI STUDIO খুলে দেখুন: '+u;go('https://wa.me/?text='+encodeURIComponent(msg))}
 function go(url){window.open(url,'_blank','noopener')}
-function askAI(){let v=document.getElementById('ask').value.trim();if(!v)return alert('আগে প্রশ্ন লিখুন');go('https://chatgpt.com/?q='+encodeURIComponent(v))}
+async function askAI(){
+ const box=document.getElementById('ask'),out=document.getElementById('assistantOut'),btn=document.getElementById('askBtn');
+ const message=box.value.trim();
+ if(!message){alert('আগে প্রশ্ন লিখুন');return}
+ btn.disabled=true;btn.textContent='উত্তর তৈরি হচ্ছে…';out.textContent='SAM AI উত্তর তৈরি করছে, একটু অপেক্ষা করুন…';
+ try{
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'AI সার্ভার থেকে উত্তর পাওয়া যায়নি।');
+   out.textContent=data.answer||'কোনো উত্তর পাওয়া যায়নি।';
+ }catch(error){
+   out.textContent='AI Assistant সংযোগ করতে পারেনি: '+(error.message||'সমস্যা হয়েছে')+'। Vercel-এ OPENAI_API_KEY Environment Variable যোগ করা আছে কি না দেখুন, তারপর Redeploy করুন।';
+ }finally{btn.disabled=false;btn.textContent='SAM AI-কে জিজ্ঞাসা করুন'}
+}
 function makeScript(){let t=document.getElementById('topic').value.trim();if(!t)return alert('ভিডিওর বিষয় লিখুন');let l=document.getElementById('lang').value,d=document.getElementById('duration').value;document.getElementById('scriptOut').textContent='বিষয়: '+t+'\nভাষা: '+l+' | সময়: '+d+'\n\n১. শুরু: আকর্ষণীয় একটি প্রশ্ন বা হুক দিন।\n২. পরিচয়: বিষয়টি সংক্ষেপে পরিচয় করান।\n৩. মূল অংশ: যাচাই করা ৩–৫টি তথ্য সহজভাবে বলুন।\n৪. শেষ: সংক্ষিপ্ত উপসংহার ও দর্শকদের মতামত জানতে চান।\n\nনোট: প্রকাশের আগে তথ্য ও নাম-তারিখ যাচাই করুন।'}
 function scriptAI(){let t=document.getElementById('topic').value.trim();if(!t)return alert('বিষয় লিখুন');let p='এই বিষয়ে '+document.getElementById('duration').value+'-এর একটি সম্পূর্ণ, তথ্য-যাচাইকরণের সতর্কতাসহ ভিডিও স্ক্রিপ্ট লিখুন। ভাষা: '+document.getElementById('lang').value+'. বিষয়: '+t;go('https://chatgpt.com/?q='+encodeURIComponent(p))}
 function makePost(){let t=document.getElementById('videoTitle').value.trim();if(!t)return alert('ভিডিওর বিষয় লিখুন');document.getElementById('postOut').textContent='শিরোনাম: '+t+' | আজকের গুরুত্বপূর্ণ খবর ও বিস্তারিত\n\nবর্ণনা: এই ভিডিওতে '+t+' নিয়ে বিস্তারিত আলোচনা করা হয়েছে। সম্পূর্ণ তথ্য জানতে ভিডিওটি দেখুন।\n\n#'+t.replace(/[^\p{L}\p{N}]+/gu,'')+' #BreakingNews #AssamNews #NewsUpdate'}
