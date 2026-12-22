@@ -74,7 +74,7 @@ function runEditorCode(){
  const h=document.getElementById('editorHTML').value;
  const c=document.getElementById('editorCSS').value;
  const j=document.getElementById('editorJS').value;
- const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+c+'</style></head><body>'+h+'<script>try{'+j+'}catch(e){document.body.insertAdjacentHTML("beforeend","<pre style=\\"color:red\\">"+String(e)+"</pre>")}<\\/script></body></html>';
+ const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+c+'</style></head><body>'+h+'<script>try{'+j+'}catch(e){document.body.insertAdjacentHTML("beforeend","<pre style=\\"color:red\\">"+String(e)+"</pre>")}<\/script></body></html>';
  const frame=document.getElementById('editorPreview');
  frame.srcdoc=doc;
  document.getElementById('editorStatus').textContent='Preview চালানো হয়েছে।';
