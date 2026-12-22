@@ -16,7 +16,7 @@
 <main class="wrap">
 <div class="notice">স্বাগতম! SAM AI STUDIO-এর AI Assistant ও Script/Title AI আপনার নিরাপদ OpenAI API সংযোগের মাধ্যমে এই ওয়েবসাইটের মধ্যেই উত্তর দেবে। ছবি ও ভিডিও তৈরির কিছু টুল এখনো বাইরের সার্ভিস ব্যবহার করে।</div>
 <section class="card" id="draftSave"><h2>💾 Save My Work</h2><p class="hint">তোমার লেখা, স্ক্রিপ্ট, ভিডিও আইডিয়া ও অন্যান্য ঘর একসঙ্গে এই ফোনের browser-এ সেভ হবে।</p><button onclick="saveAllDrafts()">সব লেখা Save করুন</button><button class="alt" onclick="restoreAllDrafts()">সেভ করা লেখা ফিরিয়ে আনুন</button><div class="output" id="saveStatus">লেখা টাইপ করলে স্বয়ংক্রিয়ভাবেও সেভ হবে।</div></section>
-<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">এখানেই SAM AI STUDIO-র AI Assistant-কে প্রশ্ন করুন।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button id="askBtn" onclick="askAI()">SAM AI-কে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">প্রশ্ন কপি</button><div class="output" id="assistantOut">আপনার AI উত্তর এখানে দেখা যাবে।</div><button class="alt" onclick="copyText('assistantOut')">উত্তর কপি</button>
+<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">এখানেই SAM AI STUDIO-র AI Assistant-কে প্রশ্ন করুন।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button type="button" class="alt" onclick="startSAMListening()">🎙️ মাইক্রোফোনে বলুন</button><button type="button" class="alt" onclick="stopSAMListening()">⏹️ বলা বন্ধ</button><p class="small" id="voiceStatus">মাইক্রোফোনে চাপ দিয়ে বাংলায় কথা বলুন। Browser permission চাইলে Allow দিন।</p><button id="askBtn" onclick="askAI()">SAM AI-কে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">প্রশ্ন কপি</button><div class="output" id="assistantOut">আপনার AI উত্তর এখানে দেখা যাবে।</div><button class="alt" onclick="speakSAMAnswer()">🔊 উত্তর শুনুন</button><button class="alt" onclick="stopSAMSpeaking()">🔇 শব্দ বন্ধ</button><button class="alt" onclick="copyText('assistantOut')">উত্তর কপি</button>
 <div style="border-top:1px solid #334155;margin-top:16px;padding-top:14px">
 <h3 style="color:#a5b4fc;margin:0 0 8px">💾 আমার কোড ও লেখা সংরক্ষণ</h3>
 <p class="hint">এখানে নিজের লেখা কোড বা AI থেকে পাওয়া সম্পূর্ণ লেখা রাখুন। নাম দিয়ে Save করলে পরে আবার খুলতে পারবেন।</p>
@@ -123,6 +123,33 @@ async function sendSAMMessage(message,outId,button){
    out.textContent='SAM AI সংযোগে সমস্যা: '+(error.message||'আবার চেষ্টা করুন')+'। https://sam-ai-studio.vercel.app ওয়েবসাইটটি খুলুন এবং Vercel-এ OPENAI_API_KEY Production-এ যোগ করা আছে কি না দেখুন।';
  }finally{if(button){button.disabled=false;button.textContent=button.dataset.oldText||'Send'}}
 }
+let samRecognition=null;
+function startSAMListening(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const status=document.getElementById('voiceStatus');
+ if(!SR){status.textContent='এই browser-এ voice typing নেই। Android Chrome-এর microphone/voice typing ব্যবহার করুন।';return}
+ try{
+  if(samRecognition){samRecognition.abort();samRecognition=null}
+  samRecognition=new SR();samRecognition.lang='bn-IN';samRecognition.continuous=false;samRecognition.interimResults=true;
+  status.textContent='শুনছি… এখন বাংলায় কথা বলুন।';
+  samRecognition.onresult=function(event){
+   let text='';
+   for(let i=0;i<event.results.length;i++)text+=event.results[i][0].transcript;
+   document.getElementById('ask').value=text;
+  };
+  samRecognition.onerror=function(event){status.textContent='মাইক্রোফোন সমস্যা: '+event.error+'. Browser permission পরীক্ষা করুন।'};
+  samRecognition.onend=function(){if(status.textContent==='শুনছি… এখন বাংলায় কথা বলুন।')status.textContent='কথা লেখা হয়েছে। এখন SAM AI-কে জিজ্ঞাসা করুন চাপুন।'};
+  samRecognition.start();
+ }catch(e){status.textContent='মাইক্রোফোন চালু হয়নি। আবার চাপুন এবং permission Allow করুন।'}
+}
+function stopSAMListening(){if(samRecognition){samRecognition.stop();samRecognition=null}document.getElementById('voiceStatus').textContent='মাইক্রোফোন বন্ধ।'}
+function speakSAMAnswer(){
+ const t=document.getElementById('assistantOut').textContent.trim();
+ if(!t||t==='আপনার AI উত্তর এখানে দেখা যাবে।')return alert('আগে SAM AI-এর উত্তর আসতে দিন।');
+ if(!('speechSynthesis' in window))return alert('এই browser-এ voice playback নেই।');
+ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='bn-IN';u.rate=0.95;window.speechSynthesis.speak(u);
+}
+function stopSAMSpeaking(){if('speechSynthesis' in window)window.speechSynthesis.cancel()}
 async function askAI(){
  const box=document.getElementById('ask'),btn=document.getElementById('askBtn');
  await sendSAMMessage(box.value.trim(),'assistantOut',btn);
