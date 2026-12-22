@@ -112,7 +112,8 @@ function restoreAllDrafts(){
  fields.forEach(el=>{if(el.type==='file')return;try{const v=localStorage.getItem('sam-ai-studio-'+el.id);if(v!==null){el.value=v;count++}}catch(e){}});
  const out=document.getElementById('saveStatus');if(out)out.textContent='সেভ করা লেখা ফিরিয়ে আনা হয়েছে। '+count+'টি ঘর পুনরুদ্ধার হয়েছে। ছবি ফাইল আবার নির্বাচন করতে হবে।';
 }
-\n// Automatically save typed text and selections on this phone/browser.
+
+// Automatically save typed text and selections on this phone/browser.
 // This keeps drafts after refresh or accidentally closing the page.
 (function(){
   const fields = Array.from(document.querySelectorAll('input, textarea, select'));
