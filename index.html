@@ -52,7 +52,7 @@ async function createLocalVideo(){
  const raw=document.getElementById('sceneText').value.trim();
  if(!raw){alert('প্রতি লাইনে একটি দৃশ্য লিখুন');return}
  if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){alert('এই ব্রাউজারে ভিডিও রেকর্ড সমর্থিত নয়। Chrome-এ আবার চেষ্টা করুন।');return}
- const scenes=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const scenes=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const vertical=document.getElementById('videoSize').value==='vertical';
  const w=vertical?720:1280,h=vertical?1280:720,seconds=Number(document.getElementById('sceneSeconds').value)||5;
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
@@ -73,7 +73,7 @@ async function createLocalVideo(){
    ctx.fillStyle='#080d1d';ctx.fillRect(0,0,w,h);
    if(bg){const scale=Math.max(w/bg.width,h/bg.height),dw=bg.width*scale,dh=bg.height*scale;ctx.drawImage(bg,(w-dw)/2,(h-dh)/2,dw,dh);ctx.fillStyle='rgba(3,8,24,.62)';ctx.fillRect(0,0,w,h)}
    ctx.fillStyle='#a5b4fc';ctx.textAlign='center';ctx.font='bold '+Math.round(w*.045)+'px Arial';ctx.fillText('SAM AI STUDIO',w/2,h*.13);
-   const words=scenes[index].split(/\\s+/),lines=[];let line='',max=w*.82;
+   const words=scenes[index].split(/\s+/),lines=[];let line='',max=w*.82;
    ctx.font='bold '+Math.round(w*.065)+'px Arial';
    for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
    const lineH=Math.round(w*.09),base=h/2-(lines.length*lineH)/2;
