@@ -16,7 +16,18 @@
 <main class="wrap">
 <div class="notice">স্বাগতম! এখানে স্ক্রিপ্ট, টাইটেল, ক্যাপশন ও AI prompt তৈরি করতে পারবেন। উন্নত AI উত্তর, ছবি বা ভিডিও তৈরি করতে সংশ্লিষ্ট বাইরের সার্ভিস খুলবে—এই ওয়েবসাইটে এখনো আলাদা AI API সংযুক্ত নেই।</div>
 <section class="card" id="draftSave"><h2>💾 Save My Work</h2><p class="hint">তোমার লেখা, স্ক্রিপ্ট, ভিডিও আইডিয়া ও অন্যান্য ঘর একসঙ্গে এই ফোনের browser-এ সেভ হবে।</p><button onclick="saveAllDrafts()">সব লেখা Save করুন</button><button class="alt" onclick="restoreAllDrafts()">সেভ করা লেখা ফিরিয়ে আনুন</button><div class="output" id="saveStatus">লেখা টাইপ করলে স্বয়ংক্রিয়ভাবেও সেভ হবে।</div></section>
-<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">প্রশ্ন লিখে ChatGPT-তে পাঠান।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button onclick="askAI()">ChatGPT-তে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">কপি</button></section>
+<section class="card"><h2>🤖 AI Assistant</h2><p class="hint">প্রশ্ন লিখে ChatGPT-তে পাঠান।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button onclick="askAI()">ChatGPT-তে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">কপি</button>
+<div style="border-top:1px solid #334155;margin-top:16px;padding-top:14px">
+<h3 style="color:#a5b4fc;margin:0 0 8px">💾 আমার কোড ও লেখা সংরক্ষণ</h3>
+<p class="hint">এখানে নিজের লেখা কোড বা AI থেকে পাওয়া সম্পূর্ণ লেখা রাখুন। নাম দিয়ে Save করলে পরে আবার খুলতে পারবেন।</p>
+<input id="savedCodeName" placeholder="কোড/লেখার নাম দিন">
+<textarea id="savedCodeText" style="min-height:160px" placeholder="এখানে আপনার সম্পূর্ণ কোড বা লেখা লিখুন..."></textarea>
+<button type="button" onclick="saveMyCode()">💾 Save করুন</button>
+<select id="savedCodeList"><option value="">সেভ করা লেখা নির্বাচন করুন</option></select>
+<button type="button" class="alt" onclick="loadMyCode()">খুলুন</button>
+<button type="button" class="alt" onclick="deleteMyCode()">Delete</button>
+<p class="small" id="savedCodeStatus">সেভ করা কোড এই ফোনের browser-এ থাকবে।</p>
+</div></section>
 <section class="card"><h2>📝 Script Maker</h2><p class="hint">ভিডিওর বিষয় লিখে স্ক্রিপ্টের কাঠামো তৈরি করুন।</p><input id="topic" placeholder="যেমন: সোনাইয়ের স্থানীয় খবর / ইতিহাসের ঘটনা"><div class="grid"><select id="lang"><option>বাংলা</option><option>হিন্দি</option><option>English</option><option>অসমীয়া</option></select><select id="duration"><option>৩০ সেকেন্ড</option><option>১ মিনিট</option><option>৩ মিনিট</option><option>৫ মিনিট</option><option>১০ মিনিট</option></select></div><button onclick="makeScript()">স্ক্রিপ্ট তৈরি</button><button class="alt" onclick="scriptAI()">পূর্ণ স্ক্রিপ্ট ChatGPT-তে</button><div class="output" id="scriptOut">আপনার স্ক্রিপ্ট এখানে আসবে।</div><button class="alt" onclick="copyText('scriptOut')">ফলাফল কপি</button></section>
 <section class="card"><h2>📢 YouTube & Facebook Studio</h2><p class="hint">ভিডিওর বিষয় দিয়ে টাইটেল, বর্ণনা ও হ্যাশট্যাগের খসড়া বানান।</p><input id="videoTitle" placeholder="ভিডিওর বিষয় লিখুন"><button onclick="makePost()">Title ও Hashtag তৈরি</button><button class="alt" onclick="postAI()">ChatGPT দিয়ে উন্নত করুন</button><div class="output" id="postOut">আপনার টাইটেল ও ক্যাপশন এখানে আসবে।</div><button class="alt" onclick="copyText('postOut')">কপি</button></section>
 
@@ -119,6 +130,37 @@ function restoreAllDrafts(){
   });
 })();
 
+
+
+function getMySavedCodes(){try{return JSON.parse(localStorage.getItem('sam-ai-my-codes')||'{}')}catch(e){return {}}}
+function refreshMyCodeList(){
+ const sel=document.getElementById('savedCodeList');if(!sel)return;
+ const data=getMySavedCodes(),previous=sel.value;
+ sel.innerHTML='<option value="">সেভ করা লেখা নির্বাচন করুন</option>';
+ Object.keys(data).sort().forEach(name=>{const op=document.createElement('option');op.value=name;op.textContent=name;sel.appendChild(op)});
+ if(data[previous])sel.value=previous;
+}
+function saveMyCode(){
+ const name=document.getElementById('savedCodeName').value.trim();
+ const content=document.getElementById('savedCodeText').value;
+ if(!name){alert('কোড/লেখার একটি নাম দিন');return}
+ if(!content.trim()){alert('আগে কোড বা লেখা লিখুন');return}
+ const data=getMySavedCodes();data[name]={content,updatedAt:new Date().toISOString()};
+ try{localStorage.setItem('sam-ai-my-codes',JSON.stringify(data));refreshMyCodeList();document.getElementById('savedCodeList').value=name;document.getElementById('savedCodeStatus').textContent='“'+name+'” সফলভাবে সেভ হয়েছে। পরে তালিকা থেকে খুলতে পারবেন।'}
+ catch(e){document.getElementById('savedCodeStatus').textContent='সেভ করা যায়নি—browser storage পূর্ণ হতে পারে।'}
+}
+function loadMyCode(){
+ const name=document.getElementById('savedCodeList').value;if(!name)return alert('তালিকা থেকে একটি সেভ করা লেখা নির্বাচন করুন');
+ const item=getMySavedCodes()[name];if(!item)return;
+ document.getElementById('savedCodeName').value=name;document.getElementById('savedCodeText').value=item.content;
+ document.getElementById('savedCodeStatus').textContent='“'+name+'” খুলে দেওয়া হয়েছে।';
+}
+function deleteMyCode(){
+ const name=document.getElementById('savedCodeList').value;if(!name)return alert('যেটি মুছবেন সেটি নির্বাচন করুন');
+ const data=getMySavedCodes();delete data[name];localStorage.setItem('sam-ai-my-codes',JSON.stringify(data));refreshMyCodeList();
+ document.getElementById('savedCodeStatus').textContent='নির্বাচিত লেখা মুছে দেওয়া হয়েছে।';
+}
+refreshMyCodeList();
 
 /* Save each tool separately, including generated results. */
 function saveSectionDraft(section){
