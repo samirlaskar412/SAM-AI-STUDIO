@@ -1,4 +1,4 @@
-const CACHE = "sam-ai-studio-v3";
+const CACHE = "sam-ai-studio-v4";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
