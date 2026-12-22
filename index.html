@@ -109,7 +109,7 @@ function openWhatsAppChat(){const n=cleanPhoneNumber();if(n.length<8||n.length>1
 function openPhoneCall(){const n=document.getElementById('waNumber').value.trim().replace(/[^0-9+]/g,'');if(n.replace(/\D/g,'').length<8){alert('সঠিক ফোন নম্বর লিখুন।');return}window.location.href='tel:'+n}
 function shareSAMStudio(){const u='https://samirlaskar412.github.io/SAM-AI-STUDIO/';const msg='আমার SAM AI STUDIO খুলে দেখুন: '+u;go('https://wa.me/?text='+encodeURIComponent(msg))}
 function go(url){window.open(url,'_blank','noopener')}
-async async function sendSAMMessage(message,outId,button){
+async function sendSAMMessage(message,outId,button){
  const out=document.getElementById(outId);
  if(!message){alert('আগে লেখা দিন');return}
  if(button){button.disabled=true;button.dataset.oldText=button.textContent;button.textContent='উত্তর তৈরি হচ্ছে…'}
