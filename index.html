@@ -18,6 +18,8 @@
 <section class="card"><h2>🤖 AI Assistant</h2><p class="hint">প্রশ্ন লিখে ChatGPT-তে পাঠান।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button onclick="askAI()">ChatGPT-তে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">কপি</button></section>
 <section class="card"><h2>📝 Script Maker</h2><p class="hint">ভিডিওর বিষয় লিখে স্ক্রিপ্টের কাঠামো তৈরি করুন।</p><input id="topic" placeholder="যেমন: সোনাইয়ের স্থানীয় খবর / ইতিহাসের ঘটনা"><div class="grid"><select id="lang"><option>বাংলা</option><option>হিন্দি</option><option>English</option><option>অসমীয়া</option></select><select id="duration"><option>৩০ সেকেন্ড</option><option>১ মিনিট</option><option>৩ মিনিট</option><option>৫ মিনিট</option><option>১০ মিনিট</option></select></div><button onclick="makeScript()">স্ক্রিপ্ট তৈরি</button><button class="alt" onclick="scriptAI()">পূর্ণ স্ক্রিপ্ট ChatGPT-তে</button><div class="output" id="scriptOut">আপনার স্ক্রিপ্ট এখানে আসবে।</div><button class="alt" onclick="copyText('scriptOut')">ফলাফল কপি</button></section>
 <section class="card"><h2>📢 YouTube & Facebook Studio</h2><p class="hint">ভিডিওর বিষয় দিয়ে টাইটেল, বর্ণনা ও হ্যাশট্যাগের খসড়া বানান।</p><input id="videoTitle" placeholder="ভিডিওর বিষয় লিখুন"><button onclick="makePost()">Title ও Hashtag তৈরি</button><button class="alt" onclick="postAI()">ChatGPT দিয়ে উন্নত করুন</button><div class="output" id="postOut">আপনার টাইটেল ও ক্যাপশন এখানে আসবে।</div><button class="alt" onclick="copyText('postOut')">কপি</button></section>
+
+<section class="card"><h2>🎥 নিজের ভিডিও তৈরি করুন</h2><p class="hint">এটি ব্রাউজারেই ছবি/লেখা দিয়ে 9:16 ভিডিও তৈরি করে WebM ফাইলে ডাউনলোড করবে। AI ভিডিও জেনারেশন নয়; কোনো API বা টাকা লাগবে না।</p><label for="sceneText">ভিডিওর দৃশ্য/ক্যাপশন (প্রতি লাইনে একটি দৃশ্য)</label><textarea id="sceneText" placeholder="প্রথম দৃশ্য: আজকের বড় খবর\nদ্বিতীয় দৃশ্য: ঘটনার বিস্তারিত\nতৃতীয় দৃশ্য: আপনার মতামত"></textarea><label for="sceneImage">ঐচ্ছিক: ব্যাকগ্রাউন্ড ছবি</label><input id="sceneImage" type="file" accept="image/*"><div class="grid"><select id="videoSize"><option value="vertical">মোবাইল 9:16</option><option value="horizontal">YouTube 16:9</option></select><select id="sceneSeconds"><option value="4">প্রতি দৃশ্য ৪ সেকেন্ড</option><option value="5" selected>প্রতি দৃশ্য ৫ সেকেন্ড</option><option value="7">প্রতি দৃশ্য ৭ সেকেন্ড</option></select></div><button id="renderBtn" onclick="createLocalVideo()">ভিডিও তৈরি ও ডাউনলোড</button><div class="output" id="renderStatus">লেখা দিন, তারপর ভিডিও তৈরি চাপুন।</div><video id="videoPreview" controls playsinline style="display:none;width:100%;margin-top:12px;border-radius:12px"></video></section>
 <section class="card"><h2>🎨 AI Image Maker</h2><p class="hint">ছবির ধারণা লিখে image prompt তৈরি করুন, তারপর image generator খুলুন।</p><textarea id="imageIdea" placeholder="যেমন: Assam village news reporter, cinematic realistic..."></textarea><button onclick="makeImagePrompt()">Image Prompt তৈরি</button><button class="alt" onclick="openImageAI()">Bing Image Creator খুলুন</button><div class="output" id="imageOut">Image prompt এখানে আসবে।</div><button class="alt" onclick="copyText('imageOut')">কপি</button></section>
 <section class="card"><h2>🎬 AI Video Maker</h2><p class="hint">ভিডিওর দৃশ্যের ধারণা থেকে prompt বানিয়ে CapCut-এ কাজ শুরু করুন।</p><textarea id="videoIdea" placeholder="ভিডিওতে কী দেখাতে চান লিখুন..."></textarea><button onclick="makeVideoPrompt()">Video Prompt তৈরি</button><a class="linkbtn alt" href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut খুলুন</a><div class="output" id="videoOut">Video prompt এখানে আসবে।</div><button class="alt" onclick="copyText('videoOut')">কপি</button></section>
 <section class="card"><h2>🖼️ YouTube Thumbnail Maker</h2><p class="hint">ভিডিওর বিষয় ও thumbnail-এর লেখা দিয়ে prompt তৈরি করুন।</p><input id="thumbTopic" placeholder="ভিডিওর বিষয় লিখুন"><input id="thumbWords" placeholder="থাম্বনেইলে যে ছোট লেখা থাকবে"><select id="thumbRatio"><option value="16:9">YouTube Thumbnail 16:9</option><option value="9:16">Shorts Cover 9:16</option></select><button onclick="makeThumbnail()">Thumbnail Prompt তৈরি</button><button class="alt" onclick="openThumbnailAI()">Image Creator খুলুন</button><div class="output" id="thumbOut">Thumbnail prompt এখানে আসবে।</div><button class="alt" onclick="copyText('thumbOut')">Prompt কপি</button></section>
@@ -45,7 +47,49 @@ function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
 function copyText(id){let t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করতে text select করুন'))}
 function copyVal(id){let t=document.getElementById(id).value;navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে')).catch(()=>alert('কপি করতে text select করুন'))}
 
-// Automatically save typed text and selections on this phone/browser.
+
+async function createLocalVideo(){
+ const raw=document.getElementById('sceneText').value.trim();
+ if(!raw){alert('প্রতি লাইনে একটি দৃশ্য লিখুন');return}
+ if(!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){alert('এই ব্রাউজারে ভিডিও রেকর্ড সমর্থিত নয়। Chrome-এ আবার চেষ্টা করুন।');return}
+ const scenes=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const vertical=document.getElementById('videoSize').value==='vertical';
+ const w=vertical?720:1280,h=vertical?1280:720,seconds=Number(document.getElementById('sceneSeconds').value)||5;
+ const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d');
+ let bg=null;const file=document.getElementById('sceneImage').files[0];
+ if(file){bg=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=URL.createObjectURL(file)})}
+ const stream=canvas.captureStream(30);
+ const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime){alert('এই ফোনের ব্রাউজারে WebM export সমর্থিত নয়।');return}
+ const recorder=new MediaRecorder(stream,{mimeType:mime});
+ const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ const done=new Promise(resolve=>recorder.onstop=resolve);
+ const status=document.getElementById('renderStatus'),btn=document.getElementById('renderBtn');
+ btn.disabled=true;btn.textContent='ভিডিও তৈরি হচ্ছে…';recorder.start();
+ const total=scenes.length*seconds*1000,start=performance.now();
+ function draw(now){
+   const elapsed=now-start,index=Math.min(scenes.length-1,Math.floor(elapsed/(seconds*1000)));
+   ctx.fillStyle='#080d1d';ctx.fillRect(0,0,w,h);
+   if(bg){const scale=Math.max(w/bg.width,h/bg.height),dw=bg.width*scale,dh=bg.height*scale;ctx.drawImage(bg,(w-dw)/2,(h-dh)/2,dw,dh);ctx.fillStyle='rgba(3,8,24,.62)';ctx.fillRect(0,0,w,h)}
+   ctx.fillStyle='#a5b4fc';ctx.textAlign='center';ctx.font='bold '+Math.round(w*.045)+'px Arial';ctx.fillText('SAM AI STUDIO',w/2,h*.13);
+   const words=scenes[index].split(/\\s+/),lines=[];let line='',max=w*.82;
+   ctx.font='bold '+Math.round(w*.065)+'px Arial';
+   for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);
+   const lineH=Math.round(w*.09),base=h/2-(lines.length*lineH)/2;
+   ctx.fillStyle='#ffffff';lines.forEach((s,i)=>ctx.fillText(s,w/2,base+i*lineH));
+   ctx.fillStyle='#cbd5e1';ctx.font=Math.round(w*.028)+'px Arial';ctx.fillText('দৃশ্য '+(index+1)+' / '+scenes.length,w/2,h*.88);
+   ctx.fillStyle='#6475f5';ctx.fillRect(w*.1,h*.93,w*.8*(elapsed/total),Math.max(5,w*.008));
+   if(elapsed<total)requestAnimationFrame(draw);else setTimeout(()=>recorder.stop(),150);
+ }
+ requestAnimationFrame(draw);await done;
+ const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='SAM-AI-STUDIO-video.webm';document.body.appendChild(a);a.click();a.remove();
+ const preview=document.getElementById('videoPreview');preview.src=url;preview.style.display='block';
+ status.textContent='ভিডিও তৈরি হয়েছে! ফাইলটি Downloads-এ WebM হিসেবে সেভ হবে। CapCut-এ খুলে ভয়েস/মিউজিক যোগ করতে পারবেন।';
+ btn.disabled=false;btn.textContent='আবার ভিডিও তৈরি করুন';stream.getTracks().forEach(t=>t.stop());
+}
+\n// Automatically save typed text and selections on this phone/browser.
 // This keeps drafts after refresh or accidentally closing the page.
 (function(){
   const fields = Array.from(document.querySelectorAll('input, textarea, select'));
