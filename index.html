@@ -119,6 +119,49 @@ function restoreAllDrafts(){
   });
 })();
 
+
+/* Save each tool separately, including generated results. */
+function saveSectionDraft(section){
+  const key='sam-ai-section-'+section.id;
+  const data={fields:{},outputs:{}};
+  section.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{
+    if(el.type!=='file') data.fields[el.id]=el.value;
+  });
+  section.querySelectorAll('.output[id]').forEach(el=>data.outputs[el.id]=el.textContent);
+  try{
+    localStorage.setItem(key,JSON.stringify(data));
+    const status=section.querySelector('.sectionSaveStatus');
+    if(status)status.textContent='এই অংশের লেখা ও ফলাফল এই ফোনে সেভ হয়েছে।';
+  }catch(e){alert('সেভ করা যায়নি। ফোনের browser storage পরীক্ষা করুন।')}
+}
+function restoreSectionDraft(section){
+  try{
+    const raw=localStorage.getItem('sam-ai-section-'+section.id);
+    if(!raw)return;
+    const data=JSON.parse(raw);
+    Object.entries(data.fields||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&section.contains(el)&&el.type!=='file')el.value=value});
+    Object.entries(data.outputs||{}).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&section.contains(el))el.textContent=value});
+  }catch(e){}
+}
+document.querySelectorAll('main .card').forEach((section,index)=>{
+  if(section.id==='draftSave')return;
+  if(!section.id)section.id='sam-tool-'+(index+1);
+  restoreSectionDraft(section);
+  const saveBtn=document.createElement('button');
+  saveBtn.type='button';saveBtn.className='alt';saveBtn.textContent='💾 এই অংশ Save করুন';
+  saveBtn.addEventListener('click',()=>saveSectionDraft(section));
+  section.appendChild(saveBtn);
+  const status=document.createElement('p');status.className='small sectionSaveStatus';status.textContent='লেখা/ফলাফল তৈরি হলে Save করুন।';
+  section.appendChild(status);
+  section.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{
+    if(el.type==='file')return;
+    el.addEventListener('input',()=>saveSectionDraft(section));
+    el.addEventListener('change',()=>saveSectionDraft(section));
+  });
+  const observer=new MutationObserver(()=>saveSectionDraft(section));
+  section.querySelectorAll('.output').forEach(el=>observer.observe(el,{childList:true,subtree:true,characterData:true}));
+});
+
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
 </script>
 </body></html>
