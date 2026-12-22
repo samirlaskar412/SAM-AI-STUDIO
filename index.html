@@ -15,6 +15,7 @@
 <header><h1>🚀 SAM AI STUDIO</h1><p>AI Assistant • Script • Image • Video • Social Media</p></header>
 <main class="wrap">
 <div class="notice">স্বাগতম! এখানে স্ক্রিপ্ট, টাইটেল, ক্যাপশন ও AI prompt তৈরি করতে পারবেন। উন্নত AI উত্তর, ছবি বা ভিডিও তৈরি করতে সংশ্লিষ্ট বাইরের সার্ভিস খুলবে—এই ওয়েবসাইটে এখনো আলাদা AI API সংযুক্ত নেই।</div>
+<section class="card" id="draftSave"><h2>💾 Save My Work</h2><p class="hint">তোমার লেখা, স্ক্রিপ্ট, ভিডিও আইডিয়া ও অন্যান্য ঘর একসঙ্গে এই ফোনের browser-এ সেভ হবে।</p><button onclick="saveAllDrafts()">সব লেখা Save করুন</button><button class="alt" onclick="restoreAllDrafts()">সেভ করা লেখা ফিরিয়ে আনুন</button><div class="output" id="saveStatus">লেখা টাইপ করলে স্বয়ংক্রিয়ভাবেও সেভ হবে।</div></section>
 <section class="card"><h2>🤖 AI Assistant</h2><p class="hint">প্রশ্ন লিখে ChatGPT-তে পাঠান।</p><textarea id="ask" placeholder="আপনি কী জানতে চান লিখুন..."></textarea><button onclick="askAI()">ChatGPT-তে জিজ্ঞাসা করুন</button><button class="alt" onclick="copyVal('ask')">কপি</button></section>
 <section class="card"><h2>📝 Script Maker</h2><p class="hint">ভিডিওর বিষয় লিখে স্ক্রিপ্টের কাঠামো তৈরি করুন।</p><input id="topic" placeholder="যেমন: সোনাইয়ের স্থানীয় খবর / ইতিহাসের ঘটনা"><div class="grid"><select id="lang"><option>বাংলা</option><option>হিন্দি</option><option>English</option><option>অসমীয়া</option></select><select id="duration"><option>৩০ সেকেন্ড</option><option>১ মিনিট</option><option>৩ মিনিট</option><option>৫ মিনিট</option><option>১০ মিনিট</option></select></div><button onclick="makeScript()">স্ক্রিপ্ট তৈরি</button><button class="alt" onclick="scriptAI()">পূর্ণ স্ক্রিপ্ট ChatGPT-তে</button><div class="output" id="scriptOut">আপনার স্ক্রিপ্ট এখানে আসবে।</div><button class="alt" onclick="copyText('scriptOut')">ফলাফল কপি</button></section>
 <section class="card"><h2>📢 YouTube & Facebook Studio</h2><p class="hint">ভিডিওর বিষয় দিয়ে টাইটেল, বর্ণনা ও হ্যাশট্যাগের খসড়া বানান।</p><input id="videoTitle" placeholder="ভিডিওর বিষয় লিখুন"><button onclick="makePost()">Title ও Hashtag তৈরি</button><button class="alt" onclick="postAI()">ChatGPT দিয়ে উন্নত করুন</button><div class="output" id="postOut">আপনার টাইটেল ও ক্যাপশন এখানে আসবে।</div><button class="alt" onclick="copyText('postOut')">কপি</button></section>
@@ -88,6 +89,17 @@ async function createLocalVideo(){
  const preview=document.getElementById('videoPreview');preview.src=url;preview.style.display='block';
  status.textContent='ভিডিও তৈরি হয়েছে! ফাইলটি Downloads-এ WebM হিসেবে সেভ হবে। CapCut-এ খুলে ভয়েস/মিউজিক যোগ করতে পারবেন।';
  btn.disabled=false;btn.textContent='আবার ভিডিও তৈরি করুন';stream.getTracks().forEach(t=>t.stop());
+}
+\n
+function saveAllDrafts(){
+ const fields=document.querySelectorAll('input[id],textarea[id],select[id]');let count=0;
+ fields.forEach(el=>{if(el.type==='file')return;try{localStorage.setItem('sam-ai-studio-'+el.id,el.value);count++}catch(e){}});
+ const out=document.getElementById('saveStatus');if(out)out.textContent='সেভ হয়েছে! '+count+'টি ঘরের লেখা এই ফোনের browser-এ রাখা হয়েছে।';
+}
+function restoreAllDrafts(){
+ const fields=document.querySelectorAll('input[id],textarea[id],select[id]');let count=0;
+ fields.forEach(el=>{if(el.type==='file')return;try{const v=localStorage.getItem('sam-ai-studio-'+el.id);if(v!==null){el.value=v;count++}}catch(e){}});
+ const out=document.getElementById('saveStatus');if(out)out.textContent='সেভ করা লেখা ফিরিয়ে আনা হয়েছে। '+count+'টি ঘর পুনরুদ্ধার হয়েছে। ছবি ফাইল আবার নির্বাচন করতে হবে।';
 }
 \n// Automatically save typed text and selections on this phone/browser.
 // This keeps drafts after refresh or accidentally closing the page.
