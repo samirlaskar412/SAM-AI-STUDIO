@@ -27,8 +27,28 @@
 <button type="button" class="alt" onclick="loadMyCode()">খুলুন</button>
 <button type="button" class="alt" onclick="deleteMyCode()">Delete</button>
 <p class="small" id="savedCodeStatus">সেভ করা কোড এই ফোনের browser-এ থাকবে।</p>
-</div></section>
-<section class="card"><h2>📝 Script Maker</h2><p class="hint">ভিডিওর বিষয় লিখে স্ক্রিপ্টের কাঠামো তৈরি করুন।</p><input id="topic" placeholder="যেমন: সোনাইয়ের স্থানীয় খবর / ইতিহাসের ঘটনা"><div class="grid"><select id="lang"><option>বাংলা</option><option>হিন্দি</option><option>English</option><option>অসমীয়া</option></select><select id="duration"><option>৩০ সেকেন্ড</option><option>১ মিনিট</option><option>৩ মিনিট</option><option>৫ মিনিট</option><option>১০ মিনিট</option></select></div><button onclick="makeScript()">স্ক্রিপ্ট তৈরি</button><button class="alt" onclick="scriptAI()">পূর্ণ স্ক্রিপ্ট ChatGPT-তে</button><div class="output" id="scriptOut">আপনার স্ক্রিপ্ট এখানে আসবে।</div><button class="alt" onclick="copyText('scriptOut')">ফলাফল কপি</button></section>
+</div>
+</section>
+<section class="card" id="codeEditor">
+<h2>💻 Code Editor — লিখুন, Save করুন, Run করুন</h2>
+<p class="hint">HTML, CSS ও JavaScript লিখুন। Run চাপলে নিচে Preview দেখা যাবে। কোড এই ফোনের browser-এ সেভ থাকবে। অচেনা বা ক্ষতিকর কোড চালাবেন না।</p>
+<label for="editorProjectName">Project-এর নাম</label>
+<input id="editorProjectName" placeholder="যেমন: আমার প্রথম ওয়েবসাইট">
+<label for="editorHTML">HTML Code</label>
+<textarea id="editorHTML" spellcheck="false" style="min-height:150px" placeholder="&lt;h1&gt;Hello SAM AI STUDIO&lt;/h1&gt;"></textarea>
+<label for="editorCSS">CSS Code</label>
+<textarea id="editorCSS" spellcheck="false" style="min-height:120px" placeholder="body { font-family: Arial; background: #eef; }"></textarea>
+<label for="editorJS">JavaScript Code</label>
+<textarea id="editorJS" spellcheck="false" style="min-height:120px" placeholder="console.log('Hello!');"></textarea>
+<button type="button" onclick="runEditorCode()">▶ Run Code</button>
+<button type="button" class="alt" onclick="saveEditorProject()">💾 Save Project</button>
+<select id="editorProjectList"><option value="">Saved project নির্বাচন করুন</option></select>
+<button type="button" class="alt" onclick="loadEditorProject()">Load</button>
+<button type="button" class="alt" onclick="deleteEditorProject()">Delete</button>
+<div class="output" id="editorStatus">প্রথমে কোড লিখুন, তারপর Run Code চাপুন।</div>
+<h3 style="color:#a5b4fc">Live Preview</h3>
+<iframe id="editorPreview" title="Code preview" sandbox="allow-scripts" style="width:100%;height:360px;background:white;border:1px solid #40516f;border-radius:10px"></iframe>
+<p class="small">নিরাপত্তা: Preview আলাদা sandbox-এ চলে; এটি আপনার GitHub ফাইল নিজে থেকে পরিবর্তন করে না।</p><p class="hint">ভিডিওর বিষয় লিখে স্ক্রিপ্টের কাঠামো তৈরি করুন।</p><input id="topic" placeholder="যেমন: সোনাইয়ের স্থানীয় খবর / ইতিহাসের ঘটনা"><div class="grid"><select id="lang"><option>বাংলা</option><option>হিন্দি</option><option>English</option><option>অসমীয়া</option></select><select id="duration"><option>৩০ সেকেন্ড</option><option>১ মিনিট</option><option>৩ মিনিট</option><option>৫ মিনিট</option><option>১০ মিনিট</option></select></div><button onclick="makeScript()">স্ক্রিপ্ট তৈরি</button><button class="alt" onclick="scriptAI()">পূর্ণ স্ক্রিপ্ট ChatGPT-তে</button><div class="output" id="scriptOut">আপনার স্ক্রিপ্ট এখানে আসবে।</div><button class="alt" onclick="copyText('scriptOut')">ফলাফল কপি</button></section>
 <section class="card"><h2>📢 YouTube & Facebook Studio</h2><p class="hint">ভিডিওর বিষয় দিয়ে টাইটেল, বর্ণনা ও হ্যাশট্যাগের খসড়া বানান।</p><input id="videoTitle" placeholder="ভিডিওর বিষয় লিখুন"><button onclick="makePost()">Title ও Hashtag তৈরি</button><button class="alt" onclick="postAI()">ChatGPT দিয়ে উন্নত করুন</button><div class="output" id="postOut">আপনার টাইটেল ও ক্যাপশন এখানে আসবে।</div><button class="alt" onclick="copyText('postOut')">কপি</button></section>
 
 <section class="card"><h2>🎥 নিজের ভিডিও তৈরি করুন</h2><p class="hint">এটি ব্রাউজারেই ছবি/লেখা দিয়ে 9:16 ভিডিও তৈরি করে WebM ফাইলে ডাউনলোড করবে। AI ভিডিও জেনারেশন নয়; কোনো API বা টাকা লাগবে না।</p><label for="sceneText">ভিডিওর দৃশ্য/ক্যাপশন (প্রতি লাইনে একটি দৃশ্য)</label><textarea id="sceneText" placeholder="প্রথম দৃশ্য: আজকের বড় খবর\nদ্বিতীয় দৃশ্য: ঘটনার বিস্তারিত\nতৃতীয় দৃশ্য: আপনার মতামত"></textarea><label for="sceneImage">ঐচ্ছিক: ব্যাকগ্রাউন্ড ছবি</label><input id="sceneImage" type="file" accept="image/*"><div class="grid"><select id="videoSize"><option value="vertical">মোবাইল 9:16</option><option value="horizontal">YouTube 16:9</option></select><select id="sceneSeconds"><option value="4">প্রতি দৃশ্য ৪ সেকেন্ড</option><option value="5" selected>প্রতি দৃশ্য ৫ সেকেন্ড</option><option value="7">প্রতি দৃশ্য ৭ সেকেন্ড</option></select></div><button id="renderBtn" onclick="createLocalVideo()">ভিডিও তৈরি ও ডাউনলোড</button><div class="output" id="renderStatus">লেখা দিন, তারপর ভিডিও তৈরি চাপুন।</div><video id="videoPreview" controls playsinline style="display:none;width:100%;margin-top:12px;border-radius:12px"></video></section>
@@ -42,6 +62,48 @@
 <section class="card"><h2>📌 SAM AI STUDIO সম্পর্কে</h2><p class="hint">এটি আপনার ব্যক্তিগত AI tools dashboard। নিরাপত্তার জন্য কোনো গোপন API key এই public website-এ দেবেন না। সত্যিকারের AI/image/video generation সরাসরি চালাতে পরে নিরাপদ backend/API সংযোগ লাগবে।</p></section>
 </main><footer>Made for SAM AI STUDIO · Mobile friendly</footer>
 <script>
+
+function getEditorProjects(){try{return JSON.parse(localStorage.getItem('sam-ai-editor-projects')||'{}')}catch(e){return {}}}
+function refreshEditorProjects(){
+ const sel=document.getElementById('editorProjectList'),data=getEditorProjects(),old=sel.value;
+ sel.innerHTML='<option value="">Saved project নির্বাচন করুন</option>';
+ Object.keys(data).sort().forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;sel.appendChild(o)});
+ if(data[old])sel.value=old;
+}
+function runEditorCode(){
+ const h=document.getElementById('editorHTML').value;
+ const c=document.getElementById('editorCSS').value;
+ const j=document.getElementById('editorJS').value;
+ const doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+c+'</style></head><body>'+h+'<script>try{'+j+'}catch(e){document.body.insertAdjacentHTML("beforeend","<pre style=\\"color:red\\">"+String(e)+"</pre>")}<\\/script></body></html>';
+ const frame=document.getElementById('editorPreview');
+ frame.srcdoc=doc;
+ document.getElementById('editorStatus').textContent='Preview চালানো হয়েছে।';
+}
+function saveEditorProject(){
+ const name=document.getElementById('editorProjectName').value.trim();
+ if(!name)return alert('Project-এর নাম লিখুন');
+ const data=getEditorProjects();
+ data[name]={html:document.getElementById('editorHTML').value,css:document.getElementById('editorCSS').value,js:document.getElementById('editorJS').value,updatedAt:new Date().toISOString()};
+ try{localStorage.setItem('sam-ai-editor-projects',JSON.stringify(data));refreshEditorProjects();document.getElementById('editorProjectList').value=name;document.getElementById('editorStatus').textContent='“'+name+'” এই ফোনে সেভ হয়েছে।'}
+ catch(e){document.getElementById('editorStatus').textContent='সেভ হয়নি। Browser storage খালি করুন।'}
+}
+function loadEditorProject(){
+ const name=document.getElementById('editorProjectList').value,data=getEditorProjects()[name];
+ if(!name||!data)return alert('আগে Saved project নির্বাচন করুন');
+ document.getElementById('editorProjectName').value=name;
+ document.getElementById('editorHTML').value=data.html||'';
+ document.getElementById('editorCSS').value=data.css||'';
+ document.getElementById('editorJS').value=data.js||'';
+ document.getElementById('editorStatus').textContent='“'+name+'” লোড হয়েছে। Run Code চাপলে Preview দেখবেন।';
+}
+function deleteEditorProject(){
+ const name=document.getElementById('editorProjectList').value;
+ if(!name)return alert('মুছতে একটি project নির্বাচন করুন');
+ const data=getEditorProjects();delete data[name];
+ localStorage.setItem('sam-ai-editor-projects',JSON.stringify(data));refreshEditorProjects();
+ document.getElementById('editorStatus').textContent='Project মুছে দেওয়া হয়েছে।';
+}
+
 function cleanPhoneNumber(){return document.getElementById('waNumber').value.replace(/[^0-9]/g,'')}
 function openWhatsAppChat(){const n=cleanPhoneNumber();if(n.length<8||n.length>15){alert('সঠিক ফোন নম্বর দেশের কোডসহ লিখুন। উদাহরণ: 91XXXXXXXXXX');return}go('https://wa.me/'+n)}
 function openPhoneCall(){const n=document.getElementById('waNumber').value.trim().replace(/[^0-9+]/g,'');if(n.replace(/\D/g,'').length<8){alert('সঠিক ফোন নম্বর লিখুন।');return}window.location.href='tel:'+n}
