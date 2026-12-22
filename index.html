@@ -101,7 +101,7 @@ async function createLocalVideo(){
  status.textContent='ভিডিও তৈরি হয়েছে! ফাইলটি Downloads-এ WebM হিসেবে সেভ হবে। CapCut-এ খুলে ভয়েস/মিউজিক যোগ করতে পারবেন।';
  btn.disabled=false;btn.textContent='আবার ভিডিও তৈরি করুন';stream.getTracks().forEach(t=>t.stop());
 }
-\n
+
 function saveAllDrafts(){
  const fields=document.querySelectorAll('input[id],textarea[id],select[id]');let count=0;
  fields.forEach(el=>{if(el.type==='file')return;try{localStorage.setItem('sam-ai-studio-'+el.id,el.value);count++}catch(e){}});
