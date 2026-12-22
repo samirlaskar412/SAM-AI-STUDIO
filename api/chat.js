@@ -24,7 +24,7 @@ export default async function handler(req, res) {
         "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: "gpt-6.1-terra",
+        model: "gpt-4.1-mini",
         instructions: "You are SAM AI STUDIO, a helpful assistant. Reply in the language used by the user. Be concise and practical.",
         input: message
       })
